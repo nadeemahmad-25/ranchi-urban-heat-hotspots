@@ -1,0 +1,121 @@
+// RANCHI PROJECT 2 | Dedicated pre-monsoon workflow (2013–2025)
+// Paste into the Earth Engine Code Editor. Run separately for each batch.
+// Ward asset: use an authorized 53-ward geometry (e.g., verified CC0 equivalent), normalized to
+// a 'name' field containing WARD 1 ... WARD 53 (or change WARD_FIELD).
+var WARD_ASSET = 'projects/YOUR_PROJECT/assets/RMC_Ward_Map';
+var WARD_FIELD = 'name';
+var START_YEAR = 2013;
+var END_YEAR = 2016;
+var FOLDER = 'Ranchi_UHH_Validation_2013_2025';
+var CRS = 'EPSG:32645';
+var TRANSFORM = [100, 0, 0, 0, -100, 0];
+var grid = ee.Projection(CRS, TRANSFORM);
+var wards = ee.FeatureCollection(WARD_ASSET);
+var city = wards.geometry();
+var studyArea = city.buffer(10000, 1); // retain original scene search/reduction extent
+var frame = ee.Geometry.Rectangle([321400,2571400,336900,2591800], CRS, false);
+var suffix = START_YEAR + '_' + END_YEAR;
+var numbered = wards.map(function(f) {
+  return f.set('ward_id', ee.Number.parse(ee.String(f.get(WARD_FIELD)).split(' ').get(-1)));
+});
+function mean100(im) {
+  return im.reduceResolution({reducer: ee.Reducer.mean(), maxPixels:1024}).reproject(grid);
+}
+function sum(im) {
+  return im.reduceRegion({reducer:ee.Reducer.sum(), geometry:studyArea,
+    crs:CRS, crsTransform:TRANSFORM, maxPixels:5e7,tileScale:4});
+}
+var cityMask = ee.Image.constant(0).toByte().setDefaultProjection(grid)
+  .paint(ee.FeatureCollection([ee.Feature(city)]),1).reproject(grid).rename('full_municipal_mask');
+var wc = ee.ImageCollection('ESA/WorldCover/v200').first().select('Map');
+function fraction(code) {return mean100(wc.eq(code).unmask(0,false));}
+var excluded = mean100(wc.eq(80).or(wc.eq(90)).or(wc.eq(70)).unmask(0,false));
+var wcValid = mean100(wc.mask().gt(0).unmask(0,false));
+var municipal = cityMask.eq(1).and(excluded.lt(0.10)).and(wcValid.gte(0.99)).rename('municipal');
+var nEligible = ee.Number(sum(municipal).get('municipal'));
+print('Expected: 53 wards, IDs 1–53', wards.size(), numbered.aggregate_array('ward_id').sort());
+print('Expected: 17483 full city cells; 17256 eligible cells', sum(cityMask), nEligible);
+Map.centerObject(city,11);
+Map.addLayer(municipal.selfMask(),{palette:['30a58e']},'Eligible municipal land');
+Map.addLayer(wards.style({color:'333333',fillColor:'00000000',width:1}),{},'Wards');
+var raw = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')
+  .merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))
+  .filterBounds(studyArea)
+  .filter(ee.Filter.eq('PROCESSING_LEVEL','L2SP'))
+  .filterDate(START_YEAR+'-01-01',(END_YEAR+1)+'-01-01')
+  .filter(ee.Filter.calendarRange(4,5,'month'))
+  .map(function(im){return im.set('date',im.date().format('YYYY-MM-dd'));});
+function qa(im) {
+  return im.select('QA_PIXEL').bitwiseAnd(191).eq(0)
+    .and(im.select('QA_RADSAT').eq(0)).and(im.select('ST_B10').gt(0))
+    .and(im.select('ST_CDIST').gte(100));
+}
+function aggregate(b) {
+  var v = mean100(b.mask().gt(0).unmask(0,false));
+  return mean100(b).updateMask(v.gte(0.70));
+}
+function lstBand(im,mask) {
+  return aggregate(im.select('ST_B10').multiply(0.00341802)
+    .add(149).subtract(273.15).updateMask(mask).rename('LST'));
+}
+function preprocess(im) {
+  return lstBand(im,qa(im)).toFloat().copyProperties(im,
+    ['date','system:time_start','LANDSAT_PRODUCT_ID','SPACECRAFT_ID']);
+}
+function dailyFor(year) {
+  var rs = raw.filter(ee.Filter.calendarRange(year,year,'year'));
+  var processed = rs.map(preprocess);
+  var ds = ee.List(rs.aggregate_array('date')).distinct().sort();
+  return ee.ImageCollection.fromImages(ds.map(function(d) {
+    d = ee.String(d);
+    var scenes = processed.filter(ee.Filter.eq('date',d));
+    var image = scenes.mean().setDefaultProjection(grid);
+    var valid = image.select('LST').mask().gt(0).unmask(0,false);
+    var n = ee.Number(sum(municipal.multiply(valid)).get('municipal'));
+    var cov = n.divide(nEligible.max(1));
+    return image.set({date:d,year:year,month:ee.Date(d).get('month'),season:'Pre',
+      scenes:scenes.size(),
+      sensors:ee.List(scenes.aggregate_array('SPACECRAFT_ID')).distinct().sort().join('|'),
+      product_ids:ee.List(scenes.aggregate_array('LANDSAT_PRODUCT_ID')).sort().join('|'),
+      municipal:cov, p2_pass:cov.gte(0.60)});
+  }));
+}
+function annualSupport(daily,year) {
+  var pre = daily.filter(ee.Filter.eq('p2_pass',1));
+  var blank = ee.Image.constant(0).rename('LST').setDefaultProjection(grid).selfMask().toFloat();
+  var count = pre.select('LST').merge(ee.ImageCollection.fromImages([blank])).count()
+    .unmask(0,false).setDefaultProjection(grid);
+  var repeat = count.gte(2).and(municipal).rename('repeat');
+  var fraction = ee.Number(sum(repeat).get('repeat')).divide(nEligible.max(1));
+  var pass = pre.size().gte(2).and(fraction.gte(0.70));
+  return {pre:pre,count:count.updateMask(municipal).rename('obs_'+year),
+    valid:repeat.multiply(ee.Image.constant(pass)).updateMask(municipal).rename('valid_'+year),
+    row:ee.Feature(null,{year:year,candidate_dates:daily.size(),p2_pre_dates:pre.size(),
+      p2_repeat_fraction:fraction,p2_passing_year:pass})};
+}
+var fields = ['date','year','month','season','scenes','sensors','product_ids','municipal','p2_pass'];
+function exportTable(fc,name,selectors) {
+  Export.table.toDrive({collection:fc,description:name,folder:FOLDER,fileFormat:'CSV',selectors:selectors});
+}
+function exportRaster(im,name) {
+  Export.image.toDrive({image:im,description:name,folder:FOLDER,region:frame,
+    crs:CRS,crsTransform:TRANSFORM,maxPixels:5e7,fileFormat:'GeoTIFF',formatOptions:{noData:-9999}});
+}
+var maskExport = municipal.unmask(0,false).rename('municipal_mask');
+var dates = [], years = [], bands = [];
+for (var y=START_YEAR;y<=END_YEAR;y++) {
+  var d = dailyFor(y);
+  dates.push(ee.FeatureCollection(d.toList(d.size().max(1)).map(function(im) {
+    return ee.Feature(null,ee.Image(im).toDictionary(fields));
+  })));
+  var s = annualSupport(d,y);
+  years.push(s.row);
+  bands.push(s.count,s.valid);
+}
+var annual = ee.FeatureCollection(years);
+print('P2 independent April–May coverage audit',annual);
+exportTable(ee.FeatureCollection(dates).flatten(),'Ranchi_P2_Audit_Dates_'+suffix,fields);
+exportTable(annual,'Ranchi_P2_Audit_Years_'+suffix,
+  ['year','candidate_dates','p2_pre_dates','p2_repeat_fraction','p2_passing_year']);
+exportRaster(maskExport.addBands(ee.Image.cat(bands).unmask(-9999,false)
+  .where(maskExport.eq(0),-9999)).toInt16(),'Ranchi_P2_Observation_Support_v2_'+suffix);
