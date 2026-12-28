@@ -1,10 +1,12 @@
 cff-version: 1.2.0
 message: "If you use the software, please cite it using this metadata."
 title: "Ranchi Urban Heat Hotspots (2013–2025)"
-type: software
 authors:
-  - given-names: Nadeem
-    family-names: Ahmad
+  - family-names: "Ahmad"
+    given-names: "Nadeem"
+type: software
+url: "https://github.com/nadeemahmad-25/ranchi-urban-heat-heatspots"
+repository-code: "https://github.com/nadeemahmad-25/ranchi-urban-heat-heatspots"
 version: 1.0.0
 license: MIT
 keywords:
