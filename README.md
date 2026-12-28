@@ -29,7 +29,7 @@ This project complements [Project 1 — Ranchi Urban Thermal Landscape](https://
 
 The independent GEE audit requires each date to cover ≥60% of eligible municipal land, and each supported year to contain ≥2 qualifying dates with ≥70% repeat coverage (at least two valid observations per cell). Only 2021 fails the year-level criterion; it is not interpolated. [View the annual observation support and threshold chart](figures/07_Annual_Coverage_and_Thresholds.png) or [coverage audit table](tables/coverage_audit.csv).
 
-## Objective 1 — Annual distribution of surface heat hotspots
+## Objective 1: Annual distribution of surface heat hotspots
 
 The annual anomaly is the per-cell median of same-date LST departures from the median of observed eligible municipal land. Hotspots are cells at or above the annual 80th percentile of this anomaly on the identical twelve-year common grid. This identifies the relatively warmest surfaces, not exceedances of an absolute heat threshold.
 
@@ -39,7 +39,7 @@ The annual anomaly is the per-cell median of same-date LST departures from the m
 
 [Explore the twelve-year hotspot atlas (2013–2025; 2021 excluded)](figures/02_Annual_Hotspot_Atlas.png). The atlas illustrates varying locations of relative hot surfaces. Its fixed rank-based area cannot be used to measure changes in the overall amount of heat.
 
-## Objective 2 — Persistence and spatial screening
+## Objective 2: Persistence and spatial screening
 
 ![Persistent hotspot distribution](figures/03_Hotspot_Persistence.png)
 
@@ -69,7 +69,7 @@ The persistent area varies with the hotspot threshold. Using a fixed +1.5°C ann
 
 A second, simple check on recurrence frequency (same primary annual Q80 masks) finds **20.26 km²** at ≥8 of 12 years, **16.59 km²** at ≥9, and **13.03 km²** at ≥10. These supplemental values are calculated directly from the validated hotspot-count raster; the primary definition is unchanged. [Details](docs/METHODS_AND_INTERPRETATION.md#threshold-sensitivity).
 
-## Objective 3 — Surface characteristics and thermal associations
+## Objective 3: Surface characteristics and thermal associations
 
 ![Surface characteristics of persistent hotspots](figures/06_Surface_Characteristics.png)
 
