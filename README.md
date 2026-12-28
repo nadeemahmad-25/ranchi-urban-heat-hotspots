@@ -122,7 +122,7 @@ For external reproduction, the repository provides the full processing code, dat
 
 - **USGS Landsat:** [Landsat 8](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) and [Landsat 9](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC09_C02_T1_L2) Collection 2 Tier 1 Level 2, source: USGS.
 - **ESA WorldCover 2021 v200:** [Dataset and license](https://esa-worldcover.org/en/data-access), [Zanaga et al. (2022), DOI: 10.5281/zenodo.7254221](https://doi.org/10.5281/zenodo.7254221), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adapted into analytical eligibility masks and 100 m cover fractions.
-- **NASA/USGS SRTM:** [SRTM 30 m](https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003); [Farr et al. (2007), DOI: 10.1029/2005RG000183](https://doi.org/10.1029/2005RG000183). Elevation and derived slope aggregated to the analytical grid.
+- **NASA/USGS SRTM:** [SRTM 30 m](https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003); [Farr et al. (2007)](https://doi.org/10.1029/2005RG000183). Elevation and derived slope aggregated to the analytical grid.
 
 WorldCover acknowledgement: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
 
@@ -132,8 +132,6 @@ EPSG:32645, 100 m analytical grid and WGS84 geographic map labels. Fixed 2021 te
 
 - **Ranchi Municipal Corporation ward boundaries (53 wards):** Locally supplied boundaries cross-validated by the author against the openly available [Bharatlas Swachh Bharat Mission ward dataset](https://bharatlas.com/view/sbm_wards?bbox=85.253,23.243,85.404,23.428), distributed under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 - **Ranchi district boundaries:** Obtained from [India-WRIS](https://indiawris.gov.in/wris/#/geoSpatialData) during preliminary study-area assessment; not required for the hotspot analysis.
-
-Original ward geometry is retained privately. The author-reported cross-validation identifies an open alternative; the CC0 status of that alternative does not itself establish the redistribution terms of the original file. Public figure redistribution remains subject to the source permissions.
 
 ### Scientific limitations
 
