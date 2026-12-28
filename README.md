@@ -6,7 +6,7 @@ A reproducible geospatial research portfolio by **Nadeem Ahmad, PhD** | Google E
 
 Where in Ranchi do surfaces repeatedly become warmer than the rest of the municipality before the monsoon? Across 12 supported years, **16.59 km² (10.67% of the common eligible land)** was persistently hot, including **6.00 km²** identified as a hotspot in every supported year. Persistent hotspots tended to have lower vegetation and moisture-related indices, but also lower median built-up fractions.
 
-This project complements [Project 1 — Ranchi Urban Thermal Landscape](https://github.com/nadeemahmad-25/ranchi-urban-thermal-landscape), which investigates absolute surface temperature and urban–rural contrasts. Here the reference is eligible land inside the municipality. A negative citywide SUHI can coexist with persistent intra-urban hotspots.
+This project complements [Project 1: Ranchi Urban Thermal Landscape](https://github.com/nadeemahmad-25/ranchi-urban-thermal-landscape), which investigates absolute surface temperature and urban–rural contrasts. Here the reference is eligible land inside the municipality. A negative citywide SUHI can coexist with persistent intra-urban hotspots.
 
 
 ## Research objectives
