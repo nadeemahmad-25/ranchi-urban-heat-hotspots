@@ -8,7 +8,6 @@ Where in Ranchi do surfaces repeatedly become warmer than the rest of the munici
 
 This project complements [Project 1 — Ranchi Urban Thermal Landscape](https://github.com/nadeemahmad-25/ranchi-urban-thermal-landscape), which investigates absolute surface temperature and urban–rural contrasts. Here the reference is eligible land inside the municipality. A negative citywide SUHI can coexist with persistent intra-urban hotspots.
 
-**Workflow validation:** Dedicated GEE processing and two independent Colab reproduction runs completed. [Validation results](docs/VALIDATION.md).
 
 ## Research objectives
 
@@ -112,9 +111,7 @@ pip install -r requirements.txt
 python code/urban_heat_hotspots.py --input ../local-inputs --output ../reproduced-results
 ```
 
-The dedicated GEE audit and production were executed by the author over all four batches. Corresponding audit/production date and year CSVs matched byte-for-byte; observation counts, masks and grid passed independent Python checks. The overlapping 2017–2025 annual thermal exports and static covariates matched the previous archive.
-
-The final 2013–2025 Python analysis was reproduced in Google Colab with the packaged inputs (Stage A) and the dedicated GEE exports (Stage B). All 21 output files match byte-for-byte between the two Colab runs. Against the local reference, all ten tables match numerically, metadata matches exactly, the 21-band classification GeoTIFF matches cell-for-cell on the same grid, and all nine PNGs have the expected dimensions. See [recorded validation](docs/VALIDATION.md).
+**Workflow validation:** Dedicated GEE processing and two independent Colab reproduction runs completed. [Validation results](docs/VALIDATION.md).
 
 For external reproduction, the repository provides the full processing code, dataset links, asset specification and export inventory; the private input bundle and derived GeoTIFF are not publicly distributed. Use an authorized equivalent ward dataset and verify its grid and coverage before running the GEE rebuild. Exact results may depend on matching the archived geometry and inputs.
 
