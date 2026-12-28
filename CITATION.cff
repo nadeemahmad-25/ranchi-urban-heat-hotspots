@@ -1,17 +1,19 @@
 cff-version: 1.2.0
-message: "If you use the software, please cite it using this metadata."
+message: "If you use this research software, please cite it using the metadata below."
 title: "Ranchi Urban Heat Hotspots (2013–2025)"
 authors:
   - family-names: "Ahmad"
     given-names: "Nadeem"
 type: software
-url: "https://github.com/nadeemahmad-25/ranchi-urban-heat-heatspots"
-repository-code: "https://github.com/nadeemahmad-25/ranchi-urban-heat-heatspots"
-version: 1.0.0
+url: "https://github.com/nadeemahmad-25/ranchi-urban-heat-hotspots"
+repository-code: "https://github.com/nadeemahmad-25/ranchi-urban-heat-hotspots"
+version: "1.0.0"
 license: MIT
 keywords:
   - urban heat hotspots
   - land surface temperature
+  - surface urban heat island
   - Google Earth Engine
-  - Ranchi
+  - remote sensing
   - spatial persistence
+  - Ranchi
