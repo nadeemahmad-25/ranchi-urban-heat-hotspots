@@ -2,9 +2,9 @@
 
 **Spatial Patterns and Persistence of Pre-Monsoon Surface Heat Hotspots in Ranchi, India (2013–2025)**
 
-A reproducible geospatial research by **Nadeem Ahmad, PhD** | Google Earth Engine · Python · Google Colab
+A reproducible geospatial research project by **Nadeem Ahmad, PhD** | Google Earth Engine · Python · Google Colab
 
-This project presents a reproducible geospatial research workflow for assessing intra-urban surface heat patterns, hotspot persistence, and associated surface characteristics during 2013-2025. The primary research question is: where in Ranchi do surfaces repeatedly become warmer than the rest of the municipality before the monsoon? Across 12 supported years, **16.59 km² (10.67% of the common eligible land)** was persistently hot, including **6.00 km²** identified as a hotspot in every supported year. Persistent hotspots tended to have lower vegetation and moisture-related indices, as well as lower median built-up fractions.
+This project presents a reproducible geospatial workflow for assessing intra-urban surface heat patterns, hotspot persistence, and associated surface characteristics. The central research question is: Where in Ranchi do surfaces repeatedly become warmer than the rest of the municipality during the pre-monsoon season? Across 12 supported years, **16.59 km² (10.67% of the common eligible land)** was classified as persistently hot, including **6.00 km²** identified as hotspots in every supported year. Persistent hotspots were associated with lower vegetation and moisture-related indices, as well as lower median built-up fractions.
 
 This project complements [Project 1: Ranchi Urban Thermal Landscape](https://github.com/nadeemahmad-25/ranchi-urban-thermal-landscape), which investigates absolute surface temperature and urban–rural contrasts. Here the reference is eligible land inside the municipality. A negative citywide SUHI can coexist with persistent intra-urban hotspots.
 
@@ -87,7 +87,7 @@ Persistent hotspots show lower period-median vegetation and moisture-related ind
 
 Higher-index quartiles have cooler median anomalies than lower-index quartiles in every supported year. High-minus-low quartile contrasts range from −3.75 to −2.32°C for NDVI and −4.36 to −2.54°C for NDMI. These are descriptive annual-composite contrasts; NDMI is a moisture-related spectral proxy, not a direct soil-moisture measurement.
 
-## Portfolio contents
+## Repository contents
 
 | Component | Description |
 |---|---|
@@ -102,7 +102,7 @@ Higher-index quartiles have cooler median anomalies than lower-index quartiles i
 | [Results tables](tables/) | Ten CSV tables including sensitivity |
 | [Metadata](analysis_metadata.json) | Analysis inventory and coverage |
 
-## Reproduce
+## Reproducibility and validation
 
 Keep the repository folder next to `local-inputs/` in the full private reproducibility bundle. The private inputs are the audited 27 GEE exports. From the repository directory:
 
@@ -111,7 +111,7 @@ pip install -r requirements.txt
 python code/urban_heat_hotspots.py --input ../local-inputs --output ../reproduced-results
 ```
 
-**Workflow validation:** Dedicated GEE processing and two independent Colab reproduction runs completed. [Validation results](docs/VALIDATION.md).
+**Workflow validation:** The dedicated Google Earth Engine workflow was executed for 2013–2025. Two Google Colab reproduction runs using archived inputs and newly exported GEE inputs produced identical outputs across all 21 files. Results were also verified against the local Python analysis. [Validation results](docs/VALIDATION.md).
 
 For external reproduction, the repository provides the full processing code, dataset links, asset specification and export inventory; the private input bundle and derived GeoTIFF are not publicly distributed. Use an authorized equivalent ward dataset and verify its grid and coverage before running the GEE rebuild. Exact results may depend on matching the archived geometry and inputs.
 
@@ -132,7 +132,9 @@ EPSG:32645, 100 m analytical grid and WGS84 geographic map labels. Fixed 2021 te
 
 ### Scientific limitations
 
-This study assesses descriptive clear-sky daytime LST with variable sampling dates (2–6 per supported year) and fixed administrative and land-cover masks. Incomplete coverage may be spatially or temporally nonrandom; the strict common domain is deliberately conservative. The anomalies are relative to the municipal median for each date, not a rural reference or a long-term temperature normal. Hotspots are rank-based classifications, not significance-tested clusters, air temperatures, population exposure, or a measure of heat risk. Ward shares are screening indicators, not investment priorities. 
+This study provides a descriptive assessment of clear-sky daytime land surface temperature (LST), based on variable sampling dates (2–6 per supported year) and fixed administrative and land-cover masks. Incomplete observation coverage may be spatially or temporally nonrandom; therefore, the strict common analytical domain is deliberately conservative. Thermal anomalies are relative to the municipal median for each date, rather than a rural reference or long-term climatological normal.
+
+Hotspots represent rank-based classifications, not statistically significant spatial clusters, air temperatures, population exposure, or heat risk. Ward-level hotspot shares are spatial screening indicators rather than definitive mitigation priorities. The observed surface-characteristic associations do not establish causality.
 
 ## License
 
