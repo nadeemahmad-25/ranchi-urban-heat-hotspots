@@ -2,7 +2,7 @@
 
 **Spatial Patterns and Persistence of Pre-Monsoon Surface Heat Hotspots in Ranchi, India (2013–2025)**
 
-A reproducible geospatial research portfolio by **Nadeem Ahmad, PhD** | Google Earth Engine · Python · Google Colab
+A reproducible geospatial research workflow by **Nadeem Ahmad, PhD** | Google Earth Engine · Python · Google Colab
 
 Where in Ranchi do surfaces repeatedly become warmer than the rest of the municipality before the monsoon? Across 12 supported years, **16.59 km² (10.67% of the common eligible land)** was persistently hot, including **6.00 km²** identified as a hotspot in every supported year. Persistent hotspots tended to have lower vegetation and moisture-related indices, but also lower median built-up fractions.
 
@@ -132,12 +132,12 @@ EPSG:32645, 100 m analytical grid and WGS84 geographic map labels. Fixed 2021 te
 
 ### Scientific limitations
 
-This is a descriptive clear-sky daytime LST assessment with variable sampling dates (2–6 per supported year) and fixed administrative and land-cover masks. Incomplete coverage may be spatially or temporally nonrandom; the strict common domain is deliberately conservative. The anomalies are relative to the municipal median for each date, not a rural reference or a long-term temperature normal. Hotspots are rank-based classifications, not significance-tested clusters, air temperatures, population exposure or a measure of heat risk. Ward shares are screening indicators, not investment priorities. These results do not establish causal cooling, secular warming or future conditions. This project is a research portfolio demonstration, not a published manuscript or a claim of unprecedented novelty.
+This is a descriptive clear-sky daytime LST assessment with variable sampling dates (2–6 per supported year) and fixed administrative and land-cover masks. Incomplete coverage may be spatially or temporally nonrandom; the strict common domain is deliberately conservative. The anomalies are relative to the municipal median for each date, not a rural reference or a long-term temperature normal. Hotspots are rank-based classifications, not significance-tested clusters, air temperatures, population exposure or a measure of heat risk. Ward shares are screening indicators, not investment priorities. These results do not establish causal cooling, secular warming or future conditions. This project presents a reproducible geospatial research workflow for assessing intra-urban surface heat patterns, hotspot persistence, and associated surface characteristics.
 
 ## License
 
 The original source code in this repository is licensed under the [MIT License](LICENSE).
 
-Research figures, analytical results, documentation and third-party datasets are not covered by this software license unless explicitly stated otherwise.
+Research figures, analytical results, documentation, and third-party datasets are not covered by this software license unless explicitly stated otherwise.
 
 Third-party data remain subject to their respective licensing and redistribution conditions.
