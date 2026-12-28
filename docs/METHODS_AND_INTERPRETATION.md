@@ -2,7 +2,7 @@
 
 ## Study purpose and scope
 
-Project 1 investigates absolute and rural-relative surface temperature. Project 2 asks where eligible municipal land is repeatedly warmer than other land in Ranchi during April–May. The independent date criteria allow different samples from Project 1. The 2013–2016 extension was independently audited and processed for Project 2, not imported from Project 1.
+The study focuses on spatial patterns and persistence of pre-Monsoon surface heat hotspots in Ranchi, India (2013–2025). It primarily asks where eligible municipal land is repeatedly warmer than other land in Ranchi during April–May.
 
 The fixed 53-ward boundary covers 17,483 full 100 m cells (174.83 km², raster area). Fixed ESA WorldCover 2021 v200 screening retains cells with <10% combined permanent water, herbaceous wetland and snow/ice and ≥99% source coverage, leaving 17,256 cells (172.56 km²). Water is not eligible for terrestrial ranking. No rural reference or terrain screen is used. EPSG:32645 with 100 m cells. Area = cell count × 0.01 km².
 
@@ -30,7 +30,7 @@ A date passes with ≥60% valid eligible municipal land. A year needs ≥2 quali
 
 124 candidate dates, 45 qualify, and 44 belong to the 12 supported years. Eligible cells with valid annual thermal estimates in all 12 years form the strict comparison domain: 15,553 cells, 155.53 km², 90.13% of eligible land. All common cells also have joint spectral support in all 12 years. The earlier eight-year result had 167.71 km² of common land; adding years changes the comparison domain, not the city's actual area.
 
-## RQ1 — Relative intra-urban hotspot mapping
+## RQ1: Relative intra-urban hotspot mapping
 
 For each date d and cell i:
 
@@ -40,7 +40,7 @@ Annual anomaly = median of the same-date departures. Its reference remains all o
 
 All annual maps contain 3,111 hotspot cells (31.11 km²), by construction. Threshold range +0.99 to +1.84°C; 2024 +1.32°C. Relative rank can shift even if absolute temperatures change in the opposite direction.
 
-## RQ2 — Persistence, recurrence and ward assessment
+## RQ2: Persistence, recurrence and ward assessment
 
 Each supported annual classification has equal weight. Count the number of qualifying hotspot years for every common cell. The original 75% persistence rule is retained: ≥9 of 12 years rather than ≥6 of 8. Rare = 0–2, occasional = 3–5, frequent = 6–8, persistent = 9–12. See [frequency distribution](../tables/hotspot_frequency_distribution.csv). Of 155.53 km², 16.59 km² (10.67%) is persistent; 6.00 km² is hot all 12 years. The lower value versus 19.54 km² in the eight-year draft does not establish a decline in heat; time window, common support and count threshold differ.
 
@@ -92,7 +92,7 @@ with rasterio.open("../reproduced-results/rasters/Ranchi_Hotspot_Persistence_201
 
 This tests the persistence-count cutoff separately from varying the annual hotspot rule. The primary criterion remains nine years.
 
-## RQ3 — Surface characteristics
+## RQ3: Surface characteristics
 
 Across supported years, compute per-cell medians of annual NDVI and NDMI on full joint common support, then compare group medians and interquartile ranges between persistent and all other common cells. Compare fixed 2021 WorldCover built-up, tree and cropland fractions and SRTM elevation and slope, also distance to cells with ≥10% WorldCover permanent water. The distance is Euclidean grid distance; it is not access to water. Land-cover fractions are not measured impervious fractions or historical trajectories.
 
