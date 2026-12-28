@@ -2,7 +2,7 @@
 
 **Spatial Patterns and Persistence of Pre-Monsoon Surface Heat Hotspots in Ranchi, India (2013–2025)**
 
-A reproducible geospatial research workflow by **Nadeem Ahmad, PhD** | Google Earth Engine · Python · Google Colab
+A reproducible geospatial research project by **Nadeem Ahmad, PhD** | Google Earth Engine · Python · Google Colab
 
 This project presents a reproducible geospatial research workflow for assessing intra-urban surface heat patterns, hotspot persistence, and associated surface characteristics during 2013-2025. The primary research question is: where in Ranchi do surfaces repeatedly become warmer than the rest of the municipality before the monsoon? Across 12 supported years, **16.59 km² (10.67% of the common eligible land)** was persistently hot, including **6.00 km²** identified as a hotspot in every supported year. Persistent hotspots tended to have lower vegetation and moisture-related indices, as well as lower median built-up fractions.
 
