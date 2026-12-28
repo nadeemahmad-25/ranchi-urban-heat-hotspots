@@ -132,7 +132,7 @@ EPSG:32645, 100 m analytical grid and WGS84 geographic map labels. Fixed 2021 te
 
 ### Scientific limitations
 
-It assesses descriptive clear-sky daytime LST with variable sampling dates (2–6 per supported year) and fixed administrative and land-cover masks. Incomplete coverage may be spatially or temporally nonrandom; the strict common domain is deliberately conservative. The anomalies are relative to the municipal median for each date, not a rural reference or a long-term temperature normal. Hotspots are rank-based classifications, not significance-tested clusters, air temperatures, population exposure, or a measure of heat risk. Ward shares are screening indicators, not investment priorities. 
+This study assesses descriptive clear-sky daytime LST with variable sampling dates (2–6 per supported year) and fixed administrative and land-cover masks. Incomplete coverage may be spatially or temporally nonrandom; the strict common domain is deliberately conservative. The anomalies are relative to the municipal median for each date, not a rural reference or a long-term temperature normal. Hotspots are rank-based classifications, not significance-tested clusters, air temperatures, population exposure, or a measure of heat risk. Ward shares are screening indicators, not investment priorities. 
 
 ## License
 
