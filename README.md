@@ -136,6 +136,10 @@ This study provides a descriptive assessment of clear-sky daytime land surface t
 
 Hotspots represent rank-based classifications, not statistically significant spatial clusters, air temperatures, population exposure, or heat risk. Ward-level hotspot shares are spatial screening indicators rather than definitive mitigation priorities. The observed surface-characteristic associations do not establish causality.
 
+## Related projects
+
+- [Ranchi Urban Thermal Landscape (2013–2025)](https://github.com/nadeemahmad-25/ranchi-urban-thermal-landscape) — A complementary geospatial study examining seasonal land surface temperature, urban–rural thermal contrasts, surface urban heat island reversals and matched-period thermal change.
+
 ## License
 
 The original source code in this repository is licensed under the [MIT License](LICENSE).
